@@ -18,33 +18,39 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminOrdersPage from './pages/AdminOrdersPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 
+// 👇 App-level CSS Module import
+import styles from './App.module.css';
+
 const App = () => {
   return (
     <>
       <Toaster position="top-right" reverseOrder={false} />
       <Router>
         <Header />
-        <Routes>
-          {/* ✅ Public Routes */}
-          <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/books/:id" element={<BookDetailPage />} />
-          <Route path="/cart" element={<CartPage />} />
+        {/* 👇 Apply modular class for main container */}
+        <main className={styles.main}>
+          <Routes>
+            {/* ✅ Public Routes */}
+            <Route path="/" element={<HomePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/books/:id" element={<BookDetailPage />} />
+            <Route path="/cart" element={<CartPage />} />
 
-          {/* ✅ Protected User Routes */}
-          <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
-          <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
-          <Route path="/placeorder" element={<ProtectedRoute><PlaceOrderPage /></ProtectedRoute>} />
-          <Route path="/myorders" element={<ProtectedRoute><MyOrdersPage /></ProtectedRoute>} />
-          <Route path="/orders/:id" element={<ProtectedRoute><OrderDetailsPage /></ProtectedRoute>} />
+            {/* ✅ Protected User Routes */}
+            <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+            <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
+            <Route path="/placeorder" element={<ProtectedRoute><PlaceOrderPage /></ProtectedRoute>} />
+            <Route path="/myorders" element={<ProtectedRoute><MyOrdersPage /></ProtectedRoute>} />
+            <Route path="/orders/:id" element={<ProtectedRoute><OrderDetailsPage /></ProtectedRoute>} />
 
-          {/* ✅ Admin Protected Routes */}
-          <Route path="/admin/dashboard" element={<ProtectedRoute adminOnly={true}><AdminDashboardPage /></ProtectedRoute>} />
-          <Route path="/admin/books" element={<ProtectedRoute adminOnly={true}><AdminBookListPage /></ProtectedRoute>} />
-          <Route path="/admin/books/add" element={<ProtectedRoute adminOnly={true}><AdminAddBookPage /></ProtectedRoute>} />
-          <Route path="/admin/books/edit/:id" element={<ProtectedRoute adminOnly={true}><AdminEditBookPage /></ProtectedRoute>} />
-          <Route path="/admin/orders" element={<ProtectedRoute adminOnly={true}><AdminOrdersPage /></ProtectedRoute>} />
-        </Routes>
+            {/* ✅ Admin Protected Routes */}
+            <Route path="/admin/dashboard" element={<ProtectedRoute adminOnly={true}><AdminDashboardPage /></ProtectedRoute>} />
+            <Route path="/admin/books" element={<ProtectedRoute adminOnly={true}><AdminBookListPage /></ProtectedRoute>} />
+            <Route path="/admin/books/add" element={<ProtectedRoute adminOnly={true}><AdminAddBookPage /></ProtectedRoute>} />
+            <Route path="/admin/books/edit/:id" element={<ProtectedRoute adminOnly={true}><AdminEditBookPage /></ProtectedRoute>} />
+            <Route path="/admin/orders" element={<ProtectedRoute adminOnly={true}><AdminOrdersPage /></ProtectedRoute>} />
+          </Routes>
+        </main>
       </Router>
     </>
   );

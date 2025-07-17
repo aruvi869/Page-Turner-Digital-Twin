@@ -1,21 +1,24 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import toast from 'react-hot-toast'; // ✅ For notifications
 
 const CartContext = createContext();
 
+export const useCart = () => useContext(CartContext);
+
 export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState(() => {
-    const stored = localStorage.getItem('cartItems');
-    return stored ? JSON.parse(stored) : [];
-  });
+  const [cartItems, setCartItems] = useState([]);
+  const [shippingAddress, setShippingAddress] = useState({});
+  const [paymentMethod, setPaymentMethod] = useState('Cash on Delivery');
 
-  const [shippingAddress, setShippingAddress] = useState(() => {
-    const stored = localStorage.getItem('shippingAddress');
-    return stored ? JSON.parse(stored) : {};
-  });
+  useEffect(() => {
+    const savedCart = localStorage.getItem('cartItems');
+    const savedAddress = localStorage.getItem('shippingAddress');
+    const savedPayment = localStorage.getItem('paymentMethod');
 
-  const [paymentMethod, setPaymentMethod] = useState(() => {
-    return localStorage.getItem('paymentMethod') || 'Cash on Delivery';
-  });
+    if (savedCart) setCartItems(JSON.parse(savedCart));
+    if (savedAddress) setShippingAddress(JSON.parse(savedAddress));
+    if (savedPayment) setPaymentMethod(savedPayment);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('cartItems', JSON.stringify(cartItems));
@@ -30,46 +33,34 @@ export const CartProvider = ({ children }) => {
   }, [paymentMethod]);
 
   const addToCart = (book, qty = 1) => {
-    setCartItems((prev) => {
-      const existing = prev.find((item) => item._id === book._id);
-      if (existing) {
-        return prev.map((item) =>
+    const exists = cartItems.find((item) => item._id === book._id);
+    if (exists) {
+      setCartItems(
+        cartItems.map((item) =>
           item._id === book._id ? { ...item, qty: item.qty + qty } : item
-        );
-      } else {
-        alert("✅ Item added to cart");
-        return [...prev, { ...book, qty }];
-      }
-    });
+        )
+      );
+    } else {
+      setCartItems([...cartItems, { ...book, qty }]);
+    }
+
+    toast.success(`${book.title} added to cart`);
   };
 
   const removeFromCart = (id) => {
-    setCartItems((prev) => prev.filter((item) => item._id !== id));
+    setCartItems(cartItems.filter((item) => item._id !== id));
   };
-
-  const increaseQty = (id) => {
-    setCartItems((prev) =>
-      prev.map((item) =>
-        item._id === id ? { ...item, qty: item.qty + 1 } : item
-      )
-    );
-  };
-
-  const decreaseQty = (id) => {
-    setCartItems((prev) =>
-      prev.map((item) =>
-        item._id === id && item.qty > 1
-          ? { ...item, qty: item.qty - 1 } : item
-      )
-    );
-  };
-
-  const saveShippingAddress = (data) => setShippingAddress(data);
-  const savePaymentMethod = (method) => setPaymentMethod(method);
 
   const clearCart = () => {
     setCartItems([]);
-    localStorage.removeItem('cartItems');
+  };
+
+  const saveShippingAddress = (address) => {
+    setShippingAddress(address);
+  };
+
+  const savePaymentMethod = (method) => {
+    setPaymentMethod(method);
   };
 
   return (
@@ -78,12 +69,11 @@ export const CartProvider = ({ children }) => {
         cartItems,
         addToCart,
         removeFromCart,
-        increaseQty,
-        decreaseQty,
         clearCart,
         shippingAddress,
-        saveShippingAddress,
         paymentMethod,
+        setPaymentMethod,
+        saveShippingAddress,
         savePaymentMethod,
       }}
     >
@@ -92,4 +82,4 @@ export const CartProvider = ({ children }) => {
   );
 };
 
-export const useCart = () => useContext(CartContext);
+export { CartContext };

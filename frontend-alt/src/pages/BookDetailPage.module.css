@@ -1,0 +1,123 @@
+/* src/pages/BookDetailPage.module.css */
+
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem 2rem;
+  display: flex;
+  gap: 2rem;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+}
+
+.imageWrapper {
+  flex-shrink: 0;
+  width: 260px;
+  height: 360px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.coverImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: #1e3a8a; /* Blue-800 */
+}
+
+.author {
+  font-size: 1rem;
+  font-style: italic;
+  color: #4b5563; /* Gray-600 */
+  margin-bottom: 1.2rem;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.6rem;
+  color: #374151; /* Gray-700 */
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #059669; /* Green-600 */
+  margin-bottom: 1.8rem;
+}
+
+.quantityWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 1rem;
+  min-width: 70px;
+  user-select: none;
+}
+
+.quantityInput {
+  width: 60px;
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+  border: 1.8px solid #d1d5db; /* Gray-300 */
+  border-radius: 8px;
+  outline-offset: 2px;
+  transition: border-color 0.25s ease;
+}
+
+.quantityInput:focus {
+  border-color: #2563eb; /* Blue-600 */
+  box-shadow: 0 0 6px #93c5fd; /* Blue-300 shadow */
+}
+
+.stockInfo {
+  font-size: 0.875rem;
+  color: #6b7280; /* Gray-500 */
+  user-select: none;
+}
+
+.addToCartBtn {
+  background-color: #10b981; /* Emerald-500 */
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1.6rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease;
+  align-self: flex-start;
+}
+
+.addToCartBtn:hover:not(:disabled) {
+  background-color: #059669; /* Emerald-600 */
+}
+
+.addToCartBtn:disabled,
+.addToCartBtn[aria-disabled="true"] {
+  background-color: #9ca3af; /* Gray-400 */
+  cursor: not-allowed;
+}

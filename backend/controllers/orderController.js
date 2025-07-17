@@ -1,7 +1,10 @@
 const asyncHandler = require('express-async-handler');
 const Order = require('../models/orderModel');
+const Book = require('../models/bookModel');
 
-// POST /api/orders
+// @desc    Create new order
+// @route   POST /api/orders
+// @access  Private
 const createOrder = asyncHandler(async (req, res) => {
   const {
     orderItems,
@@ -16,6 +19,24 @@ const createOrder = asyncHandler(async (req, res) => {
   if (!orderItems || orderItems.length === 0) {
     res.status(400);
     throw new Error('No order items');
+  }
+
+  // Deduct stock from books
+  for (const item of orderItems) {
+    const book = await Book.findById(item.book);
+
+    if (!book) {
+      res.status(404);
+      throw new Error(`Book not found: ${item.book}`);
+    }
+
+    if (book.countInStock < item.qty) {
+      res.status(400);
+      throw new Error(`Not enough stock for ${book.title}`);
+    }
+
+    book.countInStock -= item.qty;
+    await book.save();
   }
 
   const order = new Order({
@@ -33,7 +54,9 @@ const createOrder = asyncHandler(async (req, res) => {
   res.status(201).json(createdOrder);
 });
 
-// GET /api/orders/:id
+// @desc    Get order by ID
+// @route   GET /api/orders/:id
+// @access  Private (owner or admin)
 const getOrderById = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id).populate('user', 'name email');
 
@@ -52,20 +75,27 @@ const getOrderById = asyncHandler(async (req, res) => {
   }
 });
 
-// GET /api/orders/myorders
+// @desc    Get logged in user's orders
+// @route   GET /api/orders/myorders
+// @access  Private
 const getMyOrders = asyncHandler(async (req, res) => {
-  const orders = await Order.find({ user: req.user._id });
+  const orders = await Order.find({ user: req.user._id }).sort({ createdAt: -1 });
   res.json(orders);
 });
 
-// GET /api/orders (admin only)
+// @desc    Get all orders (admin only)
+// @route   GET /api/orders
+// @access  Admin
 const getAllOrders = asyncHandler(async (req, res) => {
-  const orders = await Order.find({}).populate('user', 'name email');
+  const orders = await Order.find({}).populate('user', 'name email').sort({ createdAt: -1 });
   res.json(orders);
 });
 
-// PATCH /api/orders/:id/status (admin only)
+// @desc    Update order status (admin only)
+// @route   PATCH /api/orders/:id/status
+// @access  Admin
 const updateOrderStatus = asyncHandler(async (req, res) => {
+  const { status } = req.body;
   const order = await Order.findById(req.params.id);
 
   if (!order) {
@@ -73,7 +103,7 @@ const updateOrderStatus = asyncHandler(async (req, res) => {
     throw new Error('Order not found');
   }
 
-  order.status = req.body.status || order.status;
+  order.status = status || order.status;
   const updatedOrder = await order.save();
   res.json(updatedOrder);
 });

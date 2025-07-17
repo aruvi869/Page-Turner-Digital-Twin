@@ -1,0 +1,36 @@
+/* src/components/OrderTimeline.module.css */
+.container {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.5rem 0; /* mt-6 mb-6 */
+  align-items: center;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.circle {
+  width: 2rem; /* w-8 */
+  height: 2rem; /* h-8 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px; /* rounded-full */
+  color: white;
+}
+
+.active {
+  background-color: #22c55e; /* bg-green-500 */
+}
+
+.inactive {
+  background-color: #9ca3af; /* bg-gray-400 */
+}
+
+.label {
+  font-size: 0.75rem; /* text-xs */
+  margin-top: 0.25rem; /* mt-1 */
+}

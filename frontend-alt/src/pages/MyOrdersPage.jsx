@@ -1,8 +1,8 @@
-// src/pages/MyOrdersPage.jsx
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import API from "../utils/axios";
 import Layout from "../components/Layout";
+import styles from "./MyOrdersPage.module.css";
 
 const MyOrdersPage = () => {
   const { userInfo } = useAuth();
@@ -30,30 +30,30 @@ const MyOrdersPage = () => {
 
   return (
     <Layout>
-      <div className="max-w-4xl mx-auto p-4">
-        <h2 className="text-2xl font-bold mb-4">My Orders</h2>
+      <div className={styles.container}>
+        <h2 className={styles.heading}>My Orders</h2>
 
         {loading ? (
-          <p>Loading...</p>
+          <p className={styles.message}>Loading...</p>
         ) : orders.length === 0 ? (
-          <p>No orders found.</p>
+          <p className={styles.message}>No orders found.</p>
         ) : (
-          <table className="w-full border text-left">
+          <table className={styles.table}>
             <thead>
-              <tr className="bg-gray-200">
-                <th className="p-2">Order ID</th>
-                <th className="p-2">Total</th>
-                <th className="p-2">Status</th>
-                <th className="p-2">Date</th>
+              <tr className={styles.tableHeader}>
+                <th className={styles.th}>Order ID</th>
+                <th className={styles.th}>Total</th>
+                <th className={styles.th}>Status</th>
+                <th className={styles.th}>Date</th>
               </tr>
             </thead>
             <tbody>
               {orders.map((order) => (
-                <tr key={order._id} className="border-t">
-                  <td className="p-2">{order._id}</td>
-                  <td className="p-2">₹{order.totalPrice}</td>
-                  <td className="p-2">{order.status || "Processing"}</td>
-                  <td className="p-2">
+                <tr key={order._id} className={styles.tableRow}>
+                  <td className={styles.td}>{order._id}</td>
+                  <td className={styles.td}>₹{order.totalPrice.toFixed(2)}</td>
+                  <td className={styles.td}>{order.status || "Processing"}</td>
+                  <td className={styles.td}>
                     {new Date(order.createdAt).toLocaleString()}
                   </td>
                 </tr>

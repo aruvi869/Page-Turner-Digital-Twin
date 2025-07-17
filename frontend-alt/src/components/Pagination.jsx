@@ -1,19 +1,18 @@
 // src/components/Pagination.jsx
 import { Link } from "react-router-dom";
+import styles from './Pagination.module.css';
 
 const Pagination = ({ page, pages }) => {
   if (pages <= 1) return null;
 
   return (
-    <div className="flex justify-center mt-8 space-x-2">
+    <div className={styles.container}>
       {[...Array(pages).keys()].map((x) => (
         <Link
           key={x + 1}
           to={`/?page=${x + 1}`}
-          className={`px-4 py-2 rounded border ${
-            x + 1 === page
-              ? "bg-purple-600 text-white"
-              : "bg-white text-purple-700 hover:bg-purple-100"
+          className={`${styles.pageLink} ${
+            x + 1 === page ? styles.active : ""
           }`}
         >
           {x + 1}

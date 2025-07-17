@@ -1,9 +1,12 @@
+// src/components/Button.jsx
+import styles from './Button.module.css';
+
 const Button = ({ children, onClick, className = "", type = "button" }) => {
   return (
     <button
       type={type}
       onClick={onClick}
-      className={`bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition ${className}`}
+      className={`${styles.button} ${className}`}
     >
       {children}
     </button>

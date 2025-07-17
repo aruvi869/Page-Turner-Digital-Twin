@@ -1,9 +1,9 @@
-// BookDetailPage.jsx
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import API from "../utils/axios";
 import { useCart } from "../context/CartContext";
 import Layout from "../components/Layout";
+import styles from "./BookDetailPage.module.css";
 
 const BookDetailPage = () => {
   const { id } = useParams();
@@ -23,25 +23,55 @@ const BookDetailPage = () => {
 
   return (
     <Layout>
-      <div className="max-w-2xl mx-auto p-6 border rounded shadow">
-        <h2 className="text-2xl font-bold">{book.title}</h2>
-        <p className="text-gray-600">{book.author}</p>
-        <p className="my-2">{book.description}</p>
-        <p className="text-blue-600 font-bold">₹{book.price}</p>
-        <div className="my-4 flex items-center gap-2">
-          <label>Quantity:</label>
-          <input
-            type="number"
-            value={qty}
-            min="1"
-            max={book.countInStock}
-            onChange={(e) => setQty(Number(e.target.value))}
-            className="w-20 border p-1"
-          />
+      <div className={styles.container}>
+        {book.coverImage && (
+          <div className={styles.imageWrapper}>
+            <img
+              src={book.coverImage}
+              alt={`${book.title} cover`}
+              className={styles.coverImage}
+            />
+          </div>
+        )}
+
+        <div className={styles.details}>
+          <h2 className={styles.title}>{book.title}</h2>
+          <p className={styles.author}>by {book.author}</p>
+          <p className={styles.description}>{book.description}</p>
+          <p className={styles.price}>₹{book.price.toFixed(2)}</p>
+
+          <div className={styles.quantityWrapper}>
+            <label htmlFor="quantity" className={styles.label}>
+              Quantity:
+            </label>
+            <input
+              id="quantity"
+              type="number"
+              min="1"
+              max={book.countInStock}
+              value={qty}
+              onChange={(e) => {
+                let val = Number(e.target.value);
+                if (val < 1) val = 1;
+                else if (val > book.countInStock) val = book.countInStock;
+                setQty(val);
+              }}
+              className={styles.quantityInput}
+            />
+            <span className={styles.stockInfo}>
+              {book.countInStock} in stock
+            </span>
+          </div>
+
+          <button
+            onClick={handleAddToCart}
+            className={styles.addToCartBtn}
+            disabled={book.countInStock === 0}
+            aria-disabled={book.countInStock === 0}
+          >
+            {book.countInStock === 0 ? "Out of Stock" : "Add to Cart"}
+          </button>
         </div>
-        <button onClick={handleAddToCart} className="bg-green-600 text-white px-4 py-2 rounded">
-          Add to Cart
-        </button>
       </div>
     </Layout>
   );

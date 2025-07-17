@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import API from "../utils/axios";
 import { useAuth } from "../context/AuthContext";
 import Layout from "../components/Layout";
+import styles from "./LoginPage.module.css";
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
@@ -23,15 +24,15 @@ const LoginPage = () => {
 
   return (
     <Layout>
-      <div className="max-w-md mx-auto mt-10">
-        <h2 className="text-2xl font-bold mb-4">Login</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
+      <div className={styles.container}>
+        <h2 className={styles.heading}>Login</h2>
+        <form onSubmit={handleSubmit} className={styles.form}>
           <input
             type="email"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border px-4 py-2"
+            className={styles.input}
             required
           />
           <input
@@ -39,13 +40,10 @@ const LoginPage = () => {
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full border px-4 py-2"
+            className={styles.input}
             required
           />
-          <button
-            type="submit"
-            className="bg-blue-600 text-white px-4 py-2 rounded"
-          >
+          <button type="submit" className={styles.button}>
             Login
           </button>
         </form>

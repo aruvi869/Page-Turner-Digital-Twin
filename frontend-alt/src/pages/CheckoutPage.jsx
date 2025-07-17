@@ -1,8 +1,8 @@
-// CheckoutPage.jsx
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
+import styles from "./CheckoutPage.module.css";
 
 const CheckoutPage = () => {
   const { saveShippingAddress, savePaymentMethod } = useCart();
@@ -23,19 +23,67 @@ const CheckoutPage = () => {
 
   return (
     <Layout>
-      <div className="max-w-2xl mx-auto p-6 border rounded">
-        <h2 className="text-2xl font-bold mb-4">Checkout</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input className="w-full border p-2" placeholder="Address" value={address} onChange={(e) => setAddress(e.target.value)} required />
-          <input className="w-full border p-2" placeholder="City" value={city} onChange={(e) => setCity(e.target.value)} required />
-          <input className="w-full border p-2" placeholder="Postal Code" value={postalCode} onChange={(e) => setPostalCode(e.target.value)} required />
-          <input className="w-full border p-2" placeholder="Country" value={country} onChange={(e) => setCountry(e.target.value)} required />
-          <select className="w-full border p-2" value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
-            <option>Cash on Delivery</option>
-            <option>UPI</option>
-            <option>Card</option>
+      <div className={styles.container}>
+        <h2 className={styles.title}>Checkout</h2>
+        <form onSubmit={handleSubmit} className={styles.form}>
+
+          <label className={styles.label} htmlFor="address">Address</label>
+          <input
+            id="address"
+            type="text"
+            className={styles.input}
+            placeholder="Address"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            required
+          />
+
+          <label className={styles.label} htmlFor="city">City</label>
+          <input
+            id="city"
+            type="text"
+            className={styles.input}
+            placeholder="City"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            required
+          />
+
+          <label className={styles.label} htmlFor="postalCode">Postal Code</label>
+          <input
+            id="postalCode"
+            type="text"
+            className={styles.input}
+            placeholder="Postal Code"
+            value={postalCode}
+            onChange={(e) => setPostalCode(e.target.value)}
+            required
+          />
+
+          <label className={styles.label} htmlFor="country">Country</label>
+          <input
+            id="country"
+            type="text"
+            className={styles.input}
+            placeholder="Country"
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            required
+          />
+
+          <label className={styles.label} htmlFor="paymentMethod">Payment Method</label>
+          <select
+            id="paymentMethod"
+            className={styles.select}
+            value={paymentMethod}
+            onChange={(e) => setPaymentMethod(e.target.value)}
+          >
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
           </select>
-          <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">Continue</button>
+
+          <button type="submit" className={styles.submitBtn}>Continue</button>
         </form>
       </div>
     </Layout>

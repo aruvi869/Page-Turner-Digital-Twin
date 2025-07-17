@@ -1,6 +1,9 @@
+// src/components/Layout.jsx
+import styles from './Layout.module.css';
+
 const Layout = ({ children }) => {
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900">
+    <main className={styles.layout}>
       {children}
     </main>
   );

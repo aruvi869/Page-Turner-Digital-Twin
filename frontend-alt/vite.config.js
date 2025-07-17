@@ -5,9 +5,13 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 3000, // 🔒 lock port to 3000
+    port: 3000, // Frontend will run on http://localhost:3000
     proxy: {
-      '/api': 'http://localhost:5000', // adjust backend port if needed
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true,
+        secure: false,
+      },
     },
   },
 });
