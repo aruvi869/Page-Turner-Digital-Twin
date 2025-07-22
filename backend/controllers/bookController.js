@@ -3,7 +3,7 @@ const Book = require('../models/bookModel');
 
 // GET /api/books
 const getBooks = asyncHandler(async (req, res) => {
-  const books = await Book.find({});
+  const books = await Book.find({}).sort({ createdAt: -1 });
   res.json(books);
 });
 
@@ -38,7 +38,7 @@ const createBook = asyncHandler(async (req, res) => {
     price,
     countInStock,
     coverImage,
-    createdBy: req.user._id,
+    createdBy: req.user ? req.user._id : null,
   });
 
   const createdBook = await book.save();
@@ -85,8 +85,12 @@ const createBookReview = asyncHandler(async (req, res) => {
   const book = await Book.findById(req.params.id);
 
   if (book) {
+    if (!book.reviews) {
+      book.reviews = [];
+    }
+
     const alreadyReviewed = book.reviews.find(
-      (r) => r.user.toString() === req.user._id.toString()
+      (r) => r.user?.toString() === req.user._id.toString()
     );
 
     if (alreadyReviewed) {
@@ -104,7 +108,9 @@ const createBookReview = asyncHandler(async (req, res) => {
     book.reviews.push(review);
     book.numReviews = book.reviews.length;
     book.rating =
-      book.reviews.reduce((acc, r) => acc + r.rating, 0) / book.reviews.length;
+      book.reviews.length > 0
+        ? book.reviews.reduce((acc, r) => acc + r.rating, 0) / book.reviews.length
+        : 0;
 
     await book.save();
     res.status(201).json({ message: 'Review added' });

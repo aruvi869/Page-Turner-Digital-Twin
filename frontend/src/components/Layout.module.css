@@ -1,0 +1,24 @@
+/* src/components/Layout.module.css */
+
+.backgroundWrapper {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+    url('/images/BG1.png') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+.innerWrapper {
+  width: 100%;
+  max-width: 1000px;
+  padding: 2rem;
+  background-color: rgba(255, 255, 255, 0.05); /* subtle overlay */
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  color: white;
+}

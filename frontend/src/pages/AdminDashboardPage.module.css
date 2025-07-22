@@ -1,0 +1,105 @@
+/* src/pages/AdminDashboardPage.module.css */
+
+.container {
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #374151; /* Gray-700 */
+}
+
+.heading {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color:rgb(12, 7, 105); /* Indigo-600 */
+  text-align: center;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.card {
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.05);
+  text-align: center;
+  transition: box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.card:hover {
+  box-shadow: 0 8px 25px rgb(0 0 0 / 0.12);
+}
+
+.cardTitle {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #1e40af; /* Indigo-800 */
+}
+
+.cardValue {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #1e3a8a; /* Indigo-900 */
+}
+
+.blue {
+  background-color: #dbeafe; /* Blue-100 */
+  color: #1e40af;
+}
+
+.green {
+  background-color: #d1fae5; /* Green-100 */
+  color: #065f46;
+}
+
+.yellow {
+  background-color: #fef3c7; /* Yellow-100 */
+  color: #92400e;
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 768px) {
+  .chartsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.chartSection {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.06);
+}
+
+.chartTitle {
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
+  color: #374151; /* Gray-700 */
+  user-select: none;
+}
+
+.loading,
+.errorMsg {
+  text-align: center;
+  margin: 4rem 0;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: #6b7280; /* Gray-500 */
+}
+
+.errorMsg {
+  color: #dc2626; /* Red-600 */
+}

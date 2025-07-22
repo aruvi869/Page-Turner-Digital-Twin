@@ -4,19 +4,22 @@ const mongoose = require('mongoose');
 const chalk = require('chalk');
 const cors = require('cors');
 
+// Load .env from the project root
+dotenv.config({ path: '../.env' });
+
 const userRoutes = require('./routes/userRoutes');
 const bookRoutes = require('./routes/bookRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const feedbackRoutes = require('./routes/feedbackRoutes'); // ✅ Added
+
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
-dotenv.config();
 const app = express();
-
 app.use(express.json());
 
 app.use(cors({
-  origin: 'http://localhost:6010', // ✅ Frontend port
+  origin: 'http://localhost:6010', // ✅ Update if frontend port changes
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
@@ -28,8 +31,9 @@ app.use('/api/users', userRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/feedbacks', feedbackRoutes); // ✅ New feedback route
 
-// ✅ Error Handlers
+// ✅ Error Middleware
 app.use(notFound);
 app.use(errorHandler);
 

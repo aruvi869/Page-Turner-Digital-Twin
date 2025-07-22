@@ -1,0 +1,113 @@
+/* src/pages/AdminOrdersPage.module.css */
+
+.container {
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.heading {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  user-select: none;
+  color:rgb(0, 25, 80); /* Blue-600 */
+}
+
+.noOrders {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #555;
+  padding: 1.5rem;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: inset 0 0 5px #e0e0e0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 700px;
+}
+
+.table th,
+.table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb; /* Gray-200 */
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th {
+  background-color: #f9fafb; /* Gray-50 */
+  font-weight: 600;
+  color: #374151; /* Gray-700 */
+  user-select: none;
+}
+
+.table tr:hover {
+  background-color: #f3f4f6; /* Gray-100 */
+}
+
+.idCell {
+  font-family: monospace;
+  max-width: 160px;
+  word-break: break-word;
+  color: #6b7280; /* Gray-500 */
+  font-size: 0.85rem;
+}
+
+.select {
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  border: 1.5px solid #d1d5db; /* Gray-300 */
+  font-size: 0.9rem;
+  background-color: #fff;
+  color: #111827;
+  transition: border-color 0.2s ease;
+  min-width: 110px;
+}
+
+.select:focus {
+  outline: none;
+  border-color: #2563eb; /* Blue-600 */
+  box-shadow: 0 0 6px #93c5fd; /* Blue-300 shadow */
+}
+
+.select:disabled {
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.downloadBtn {
+  background-color: #2563eb;
+  color: white;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.downloadBtn:hover {
+  background-color: #1e40af;
+}
+
+.downloadBtn:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}

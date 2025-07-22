@@ -1,0 +1,125 @@
+.container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem 2.5rem;
+  background-color: #fffefb;
+  border-radius: 16px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  color: #2c2c2c;
+  line-height: 1.6;
+  transition: all 0.3s ease-in-out;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.animate {
+  animation: fadeInUp 0.6s ease both;
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+}
+
+.emphasis {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ab3e5b;
+  margin-top: 1.5rem;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .animate {
+    font-size: 1rem;
+  }
+
+  .emphasis {
+    font-size: 1.1rem;
+  }
+}
+
+.backButton {
+  margin-top: 2rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #4b0082;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.backButton:hover {
+  background-color: #36005c;
+}
+
+/* Updated feedback section styles */
+
+.feedbackBox {
+  background-color: #f8f5ff;
+  border: 1px solid #e0c0ff;
+  padding: 2rem;
+  border-radius: 12px;
+  margin: 2rem auto;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(199, 87, 255, 0.25);
+}
+
+.feedbackText {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #b50086;
+  margin-bottom: 1rem;
+}
+
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 1rem;
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #999;
+  min-height: 100px;
+  background-color: #fff;
+  color: #222;
+  font-family: inherit;
+}
+
+.feedbackBtn {
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #001f5c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.feedbackBtn:hover {
+  background-color: #0030a0;
+}

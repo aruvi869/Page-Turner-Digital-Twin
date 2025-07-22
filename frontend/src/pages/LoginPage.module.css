@@ -1,0 +1,57 @@
+/* src/pages/LoginPage.module.css */
+
+.container {
+  max-width: 400px;
+  margin: 5rem auto 0;
+  padding: 2rem;
+  background-color: #f9fafb;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.25); /* subtle blue shadow */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.heading {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color:rgb(2, 32, 97); /* Blue-600 */
+  user-select: none;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.input {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #d1d5db; /* Gray-300 */
+  border-radius: 8px;
+  transition: border-color 0.3s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color:rgb(0, 32, 100); /* Blue-600 */
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+}
+
+.button {
+  padding: 0.75rem 1rem;
+  background-color:rgb(0, 25, 80); /* Blue-600 */
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+  background-color: #1e40af; /* Blue-800 */
+}

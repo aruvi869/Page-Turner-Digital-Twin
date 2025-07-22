@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@react-hook/window-size": "^3.1.1",
+    "axios": "^1.10.0",
+    "canvas-confetti": "^1.9.3",
+    "react-confetti": "^6.4.0"
+  }
+}
