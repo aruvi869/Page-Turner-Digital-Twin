@@ -123,3 +123,31 @@
 .feedbackBtn:hover {
   background-color: #0030a0;
 }
+
+.backButtonContainer {
+  display: flex;
+  justify-content: flex-start; 
+  width: 100%;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+}
+
+
+.backButton {
+  margin: 1.5rem 2rem;
+  padding: 0.6rem 1.4rem;
+  background-color: #4b0082;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.backButton:hover {
+  background-color: #36005c;
+}
+
+

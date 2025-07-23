@@ -1,0 +1,21 @@
+.backButton {
+  display: inline-block;
+  padding: 12px 24px;
+  margin: 1.5rem 2rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  background: linear-gradient(135deg, rgb(4, 0, 82), #3b82f6);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(10, 8, 12, 0.4);
+}
+
+.backButton:hover {
+  background: linear-gradient(135deg, rgb(114, 23, 218), rgb(8, 42, 117));
+  box-shadow: 0 6px 18px rgba(3, 3, 3, 0.5);
+  transform: translateY(-1px);
+}

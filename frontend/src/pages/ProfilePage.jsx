@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import API from "../utils/axios";
 import { useAuth } from "../context/AuthContext";
 import Layout from "../components/Layout";
@@ -6,6 +7,7 @@ import styles from "./ProfilePage.module.css";
 
 const ProfilePage = () => {
   const { userInfo } = useAuth();
+  const navigate = useNavigate();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -33,6 +35,10 @@ const ProfilePage = () => {
     fetchProfile();
   }, [userInfo]);
 
+  const handleEdit = () => {
+    navigate("/profile/edit");
+  };
+
   if (loading)
     return (
       <Layout>
@@ -57,7 +63,6 @@ const ProfilePage = () => {
     <Layout>
       <div className={styles.backgroundWrapper}>
         <div className={styles.profileCard}>
-          {/* ✅ Avatar Added Here */}
           <div className={styles.avatarWrapper}>
             <img
               src={`https://ui-avatars.com/api/?name=${encodeURIComponent(
@@ -90,6 +95,11 @@ const ProfilePage = () => {
               {profile.isAdmin ? "Admin" : "User"}
             </span>
           </div>
+
+          {/* ✅ Edit Profile Button */}
+          <button className={styles.editButton} onClick={handleEdit}>
+            Edit Profile
+          </button>
         </div>
       </div>
     </Layout>

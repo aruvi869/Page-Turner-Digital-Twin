@@ -11,7 +11,7 @@ import AdminEditBookPage from './pages/AdminEditBookPage';
 import AdminOrdersPage from './pages/AdminOrdersPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import AdminFeedbackPage from './pages/AdminFeedbackPage'; // ✅ NEW
-
+import EditProfilePage from './pages/EditProfilePage'; 
 import BookDetailPage from './pages/BookDetailPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
@@ -50,6 +50,17 @@ const App = () => {
                 </ProtectedRoute>
               }
             />
+
+            <Route
+    path="/profile/edit"
+    element={
+      <ProtectedRoute>
+        <EditProfilePage />
+      </ProtectedRoute>
+    }
+  />
+
+            
             <Route
               path="/checkout"
               element={

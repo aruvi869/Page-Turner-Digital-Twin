@@ -76,7 +76,10 @@ export const CartProvider = ({ children }) => {
     );
   };
 
-  const saveShippingAddress = (address) => setShippingAddress(address);
+  const saveShippingAddress = (address) => {
+  setShippingAddress(address);
+  localStorage.setItem('shippingAddress', JSON.stringify(address));
+};
   const savePaymentMethod = (method) => setPaymentMethod(method);
 
   return (

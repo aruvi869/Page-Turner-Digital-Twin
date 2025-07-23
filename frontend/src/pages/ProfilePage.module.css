@@ -6,7 +6,8 @@
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+padding-top: 5vh;
   padding: 2rem;
 }
 
@@ -102,4 +103,26 @@
   object-fit: cover;
   border: 2px solid rgba(255, 255, 255, 0.5);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.editButton {
+  display: block;
+  margin: 20px auto 0;
+  padding: 12px 24px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  background: linear-gradient(135deg,rgb(4, 0, 82), #3b82f6);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(10, 8, 12, 0.4);
+}
+
+.editButton:hover {
+  background: linear-gradient(135deg,rgb(114, 23, 218),rgb(8, 42, 117));
+  box-shadow: 0 6px 18px rgba(3, 3, 3, 0.5);
+  transform: translateY(-1px);
 }

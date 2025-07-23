@@ -5,6 +5,7 @@ import API from '../utils/axios';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import styles from './PlaceOrderPage.module.css';
+import BackButton from '../components/BackButton'; // ✅ NEW
 
 const PlaceOrderPage = () => {
   const navigate = useNavigate();
@@ -87,6 +88,7 @@ const PlaceOrderPage = () => {
   return (
     <div className={styles.pageWrapper}>
       <div className={styles.container}>
+        <BackButton /> {/* ✅ NEW */}
         <h2 className={styles.heading}>Review Your Order</h2>
 
         {/* 🛒 Items */}

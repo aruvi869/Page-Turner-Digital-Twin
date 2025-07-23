@@ -3,6 +3,7 @@ import API from '../utils/axios';
 import { AuthContext } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import styles from './AdminFeedbackPage.module.css';
+import BackButton from '../components/BackButton';
 
 const AdminFeedbackPage = () => {
   const { userInfo } = useContext(AuthContext);
@@ -32,6 +33,7 @@ const AdminFeedbackPage = () => {
 
   return (
     <div className={styles.container}>
+       <BackButton />
       <h2>User Feedback</h2>
       {loading ? (
         <p>Loading feedbacks...</p>

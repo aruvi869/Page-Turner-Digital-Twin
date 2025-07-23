@@ -43,15 +43,17 @@
 .table th,
 .table td {
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid #e5e7eb; /* Gray-200 */
+  border-bottom: 1px solid #e5e7eb;
   text-align: left;
   vertical-align: middle;
+  color: #000; /* ✅ Add this line */
 }
+
 
 .table th {
   background-color: #f9fafb; /* Gray-50 */
   font-weight: 600;
-  color: #374151; /* Gray-700 */
+  color:rgb(0, 0, 0); /* Gray-700 */
   user-select: none;
 }
 
@@ -63,7 +65,7 @@
   font-family: monospace;
   max-width: 160px;
   word-break: break-word;
-  color: #6b7280; /* Gray-500 */
+  color:rgb(0, 0, 0); /* Gray-500 */
   font-size: 0.85rem;
 }
 

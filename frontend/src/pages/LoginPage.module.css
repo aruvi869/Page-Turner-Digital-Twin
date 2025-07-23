@@ -1,57 +1,105 @@
-/* src/pages/LoginPage.module.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-.container {
-  max-width: 400px;
-  margin: 5rem auto 0;
+.backgroundWrapper {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+    url('/images/BG1.png') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 2rem;
-  background-color: #f9fafb;
-  border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.25); /* subtle blue shadow */
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Poppins', sans-serif;
+}
+
+.glassCard {
+  width: 100%;
+  max-width: 500px;
+  padding: 2.5rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
 }
 
 .heading {
   text-align: center;
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 2rem;
-  color:rgb(2, 32, 97); /* Blue-600 */
+  color: #e0e7ff;
   user-select: none;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.2rem;
+  width: 100%;
 }
 
 .input {
+  width: 100%;
   padding: 0.75rem 1rem;
   font-size: 1rem;
-  border: 2px solid #d1d5db; /* Gray-300 */
-  border-radius: 8px;
-  transition: border-color 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: 0.3s ease;
+  backdrop-filter: blur(4px);
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: #d1d5db;
 }
 
 .input:focus {
   outline: none;
-  border-color:rgb(0, 32, 100); /* Blue-600 */
-  box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+  border-color: #60a5fa;
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
 }
 
 .button {
-  padding: 0.75rem 1rem;
-  background-color:rgb(0, 25, 80); /* Blue-600 */
-  color: white;
-  font-weight: 700;
-  font-size: 1.1rem;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(to right, rgb(0, 38, 100), #6366f1);
   border: none;
+  color: white;
   border-radius: 10px;
   cursor: pointer;
-  user-select: none;
-  transition: background-color 0.3s ease;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 14px rgba(10, 8, 12, 0.4);
 }
 
 .button:hover {
-  background-color: #1e40af; /* Blue-800 */
+  background: linear-gradient(to right, #7c3aed, #1e3a8a);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(3, 3, 3, 0.5);
+}
+
+.backButton {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  background: rgb(1, 19, 78);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.backButton:hover {
+  background: #2563eb;
 }

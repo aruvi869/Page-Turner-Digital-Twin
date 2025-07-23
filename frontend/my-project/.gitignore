@@ -7,10 +7,19 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependency directories
 node_modules
+
+# Build output
 dist
 dist-ssr
 *.local
+
+# Environment files
+.env
+
+# Python cache (from remote?)
+__pycache__/
 
 # Editor directories and files
 .vscode/*

@@ -13,7 +13,11 @@ const ThankYouMessage = () => {
   const [feedback, setFeedback] = useState('');
   const [latestOrder, setLatestOrder] = useState(null);
 
-  // Fetch latest order for receipt
+  // Back button handler
+  const handleBack = () => {
+    navigate(-1);
+  };
+
   useEffect(() => {
     const fetchLatestOrder = async () => {
       try {
@@ -78,13 +82,23 @@ const ThankYouMessage = () => {
       ]),
     });
 
-    doc.text(`Total Price: ₹${latestOrder.totalPrice.toFixed(2)}`, 14, doc.lastAutoTable.finalY + 10);
+    doc.text(
+      `Total Price: ₹${latestOrder.totalPrice.toFixed(2)}`,
+      14,
+      doc.lastAutoTable.finalY + 10
+    );
 
     doc.save(`receipt_${latestOrder._id}.pdf`);
   };
 
   return (
     <div className={styles.container}>
+      <div className={styles.backButtonContainer}>
+        <button onClick={handleBack} className={styles.backButton}>
+          ← Back
+        </button>
+      </div>
+
       <img
         src="/images/Eyes-Meme.jpeg"
         alt="Funny Meme"
@@ -109,7 +123,6 @@ const ThankYouMessage = () => {
         </button>
       </div>
 
-      {/* 🎟 Receipt Download */}
       {latestOrder && (
         <button className={styles.feedbackBtn} onClick={downloadReceipt}>
           📄 Click here for receipt
@@ -120,7 +133,9 @@ const ThankYouMessage = () => {
       <h1>Thank You for Your Purchase! (Kind of…)</h1>
       <p className={styles.animate}>Congratulations! You did it. You clicked all the right buttons.</p>
       <p className={styles.animate}>You added books to your cart.</p>
-      <p className={styles.animate}>Your order has been launched into the void of the internet and will arrive exactly <strong>never</strong>.</p>
+      <p className={styles.animate}>
+        Your order has been launched into the void of the internet and will arrive exactly <strong>never</strong>.
+      </p>
       <p className={styles.animate}>Because...surprise! This is a <strong>mock website</strong>.</p>
       <p className={styles.animate}>Was it satisfying? Emotionally fulfilling? Spiritually enlightening?</p>
 
@@ -141,7 +156,9 @@ const ThankYouMessage = () => {
       <p className={styles.animate}>I wish you laughter, good energy, and maybe one day… a real book.</p>
 
       <p className={styles.animate}>With appreciation (and zero inventory)</p>
-      <p className={styles.animate}><strong>The Totally Real and Not-Fake Team at Page-Turner and Aravindhan</strong></p>
+      <p className={styles.animate}>
+        <strong>The Totally Real and Not-Fake Team at Page-Turner and Aravindhan</strong>
+      </p>
 
       <p className={styles.animate}>P.S. Feel free to shop again.</p>
     </div>

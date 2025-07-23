@@ -1,72 +1,134 @@
-/* src/pages/CheckoutPage.module.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
 .container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  padding: 2rem;
+  width: 100%;
   max-width: 480px;
-  margin: 3rem auto;
-  padding: 2rem 2.5rem;
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 6px 20px rgba(4, 13, 133, 0.08);
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  color: #222;
+  margin: 4rem auto;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
 }
 
 .title {
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 2rem;
-  color:rgb(0, 37, 116); /* Blue-600 */
+  color: #ffffff;
   text-align: center;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .label {
   font-weight: 600;
   font-size: 1rem;
-  color: #374151; /* Gray-700 */
+  color: #ffffff;
 }
 
 .input,
 .select {
   padding: 0.65rem 1rem;
   font-size: 1rem;
-  border: 2px solid #d1d5db; /* Gray-300 */
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
   border-radius: 8px;
-  outline-offset: 2px;
-  transition: border-color 0.25s ease;
+  background-color: rgba(31, 41, 55, 0.85); /* soft dark bg */
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
   width: 100%;
   box-sizing: border-box;
 }
 
+.input::placeholder {
+  color: #d1d5db;
+  opacity: 0.8;
+}
+
+.select option {
+  background-color: #1f2937;
+  color: #ffffff;
+}
+
+/* Autofill Fixes */
+.input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #1f2937 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: white !important;
+}
+
+.input:-moz-autofill {
+  box-shadow: 0 0 0 1000px #1f2937 inset !important;
+  -moz-text-fill-color: #ffffff !important;
+  caret-color: white !important;
+}
+
 .input:focus,
 .select:focus {
-  border-color:rgb(0, 36, 114); /* Blue-600 */
-  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+  border-color:rgb(5, 46, 0);
+  box-shadow: 0 0 8px rgba(3, 3, 3, 0.4);
+  outline: none;
 }
 
 .submitBtn {
   margin-top: 1.5rem;
-  padding: 0.9rem 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: white;
-  background-color:rgb(0, 48, 151); /* Blue-600 */
-  border: none;
-  border-radius: 10px;
+  padding: 0.85rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(0, 200, 83, 0.45), rgba(0, 255, 135, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0.85rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 255, 135, 0.25);
   cursor: pointer;
-  user-select: none;
-  transition: background-color 0.3s ease;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
-.submitBtn:hover {
-  background-color:rgb(0, 26, 110); /* Blue-800 */
+.submitBtn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(0, 230, 100, 0.55), rgba(0, 255, 160, 0.3));
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(0, 255, 135, 0.4);
 }
 
-.submitBtn:active {
-  background-color:rgb(0, 20, 77);
+.submitBtn:active:not(:disabled) {
+  transform: scale(0.97);
+  background: linear-gradient(135deg, rgba(0, 180, 90, 0.5), rgba(0, 230, 140, 0.25));
+  box-shadow: 0 6px 20px rgba(0, 255, 135, 0.3);
+}
+
+.submitBtn:disabled {
+  cursor: not-allowed;
+  background: rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+
+.error {
+  color: #f87171;
+  font-size: 0.875rem;
+  margin-top: -0.5rem;
+  margin-bottom: -0.25rem;
+  padding-left: 0.25rem;
 }

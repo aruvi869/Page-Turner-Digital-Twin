@@ -4,6 +4,7 @@ import API from '../utils/axios';
 import { toast } from 'react-hot-toast';
 import confetti from 'canvas-confetti';
 import styles from '../pages/OrderDetailsPage.module.css';
+import BackButton from '../components/BackButton';
 
 const OrderDetailsPage = () => {
   const { id } = useParams();
@@ -101,6 +102,7 @@ const OrderDetailsPage = () => {
     <div className={styles.pageWrapper}>
       <div className={styles.container}>
         {/* 🧾 Order Summary */}
+         <BackButton />
         <div className={styles.section}>
           <h2 className={styles.sectionTitle}>🧾 Order Summary</h2>
           <div className={styles.infoText}>
