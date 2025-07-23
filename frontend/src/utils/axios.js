@@ -1,11 +1,13 @@
+// src/utils/axios.js
 import axios from 'axios';
 
+// Set base URL from environment variable (VITE_... is required for Vite builds)
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
-  // If using Vite: Add VITE_API_BASE_URL in .env for production build
+  baseURL: import.meta.env.VITE_API_BASE_URL, // Must be set in Vercel
+  withCredentials: true, // Optional: for cookies/auth if needed
 });
 
-// Attach token to every request if available
+// Attach Authorization header with Bearer token
 API.interceptors.request.use(
   (config) => {
     const userInfo = localStorage.getItem('userInfo');
@@ -23,9 +25,7 @@ API.interceptors.request.use(
 
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 export default API;
