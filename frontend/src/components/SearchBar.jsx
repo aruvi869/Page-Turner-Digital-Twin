@@ -11,8 +11,8 @@ const SearchBar = ({ onSearch }) => {
   };
 
   return (
-    <div className={styles.container}>
-      <form onSubmit={handleSubmit} className={styles.form}>
+    <div className={styles.wrapper}>
+      <form onSubmit={handleSubmit} className={styles.searchForm}>
         <input
           type="text"
           value={query}

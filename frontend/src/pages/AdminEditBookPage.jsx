@@ -55,6 +55,19 @@ const AdminEditBookPage = () => {
     e.preventDefault();
     setError("");
 
+    // Author should not contain numbers
+    const authorHasDigits = /\d/.test(author);
+    if (authorHasDigits) {
+      setError("Author name cannot contain numbers.");
+      return;
+    }
+
+    // Price must be greater than 0
+    if (price <= 0) {
+      setError("Price must be greater than 0.");
+      return;
+    }
+
     if (!userInfo?.token) {
       setError("Not authorized. Please login again.");
       return;
@@ -131,28 +144,27 @@ const AdminEditBookPage = () => {
               />
             </div>
 
-<div className={styles.formGroup}>
-  <label className={styles.label}>Genre</label>
-  <select
-    className={styles.input}
-    value={category}
-    onChange={(e) => setCategory(e.target.value)}
-    required
-  >
-    <option value="">Select Genre</option>
-    <option value="Fiction">Fiction</option>
-    <option value="Non-Fiction">Non-Fiction</option>
-    <option value="Science Fiction">Science Fiction</option>
-    <option value="Fantasy">Fantasy</option>
-    <option value="Mystery / Thriller">Mystery / Thriller</option>
-    <option value="Historical Fiction">Historical Fiction</option>
-    <option value="Self-Help / Personal Development">Self-Help / Personal Development</option>
-    <option value="Biography / Memoir">Biography / Memoir</option>
-    <option value="Philosophy / Spirituality">Philosophy / Spirituality</option>
-    <option value="Technology / Programming">Technology / Programming</option>
-  </select>
-</div>
-
+            <div className={styles.formGroup}>
+              <label className={styles.label}>Genre</label>
+              <select
+                className={styles.input}
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                required
+              >
+                <option value="">Select Genre</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+                <option value="Science Fiction">Science Fiction</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Mystery / Thriller">Mystery / Thriller</option>
+                <option value="Historical Fiction">Historical Fiction</option>
+                <option value="Self-Help / Personal Development">Self-Help / Personal Development</option>
+                <option value="Biography / Memoir">Biography / Memoir</option>
+                <option value="Philosophy / Spirituality">Philosophy / Spirituality</option>
+                <option value="Technology / Programming">Technology / Programming</option>
+              </select>
+            </div>
 
             <div className={styles.formGroup}>
               <label className={styles.label}>Price</label>

@@ -37,8 +37,22 @@ const AdminAddBookPage = () => {
     setError("");
     setLoading(true);
 
-    if (Number(price) < 0 || Number(countInStock) < 0) {
-      setError("Price and Stock Quantity cannot be negative.");
+    // Custom validations
+    const hasNumbers = /\d/.test(author);
+    if (hasNumbers) {
+      setError("Author name cannot contain numbers.");
+      setLoading(false);
+      return;
+    }
+
+    if (Number(price) <= 0) {
+      setError("Price must be greater than zero.");
+      setLoading(false);
+      return;
+    }
+
+    if (Number(countInStock) < 0) {
+      setError("Stock quantity cannot be negative.");
       setLoading(false);
       return;
     }
@@ -147,7 +161,7 @@ const AdminAddBookPage = () => {
               <input
                 id="price"
                 type="number"
-                min="0"
+                min="0.01"
                 step="0.01"
                 className={styles.input}
                 value={price}

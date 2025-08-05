@@ -2,18 +2,20 @@
 
 .wrapper {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  margin: 2rem auto;
-  max-width: 90%;
+  margin: 0.1rem 0;
+  max-width: 100%;
   flex-wrap: wrap;
   gap: 1rem;
 }
+
 
 .searchForm {
   display: flex;
   gap: 0.5rem;
   align-items: center;
+  
   font-family: 'Poppins', sans-serif;
 }
 
@@ -61,7 +63,68 @@
   font-size: 15px;
   padding: 0.6rem 1rem;
   border-radius: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid #ccc;/* src/components/Layout.module.css */
+
+.backgroundWrapper {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+    url('/images/BG1.png') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+.innerWrapper {
+  width: 100%;
+  max-width: 1000px;
+  padding: 2rem;
+  background-color: rgba(255, 255, 255, 0.05); /* subtle overlay */
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  color: white;
+}
+
+.backButton {
+  margin: 1.5rem 2rem;
+  padding: 0.6rem 1.4rem;
+  background-color: #4b0082;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.backButton {
+  display: inline-block;
+  padding: 12px 24px;
+  margin: 1.5rem 2rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  background: linear-gradient(135deg, rgb(4, 0, 82), #3b82f6);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(10, 8, 12, 0.4);
+}
+
+.backButton:hover {
+  background: linear-gradient(135deg, rgb(114, 23, 218), rgb(8, 42, 117));
+  box-shadow: 0 6px 18px rgba(3, 3, 3, 0.5);
+  transform: translateY(-1px);
+}
+
+
+
   background-color: rgba(255, 255, 255, 0.1);
   color: #f5f5f5;
   outline: none;
@@ -71,3 +134,16 @@
 .genreDropdown:focus {
   border-color: #999;
 }
+
+@media (max-width: 480px) {
+  .searchForm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .input,
+  .button {
+    width: 100%;
+  }
+}
+
